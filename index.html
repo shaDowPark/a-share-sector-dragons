@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>A股赛道双龙榜 · 中军 × 小盘对照</title>
+  <meta name="description" content="A股赛道双龙榜：同一赛道的中军与 30~100 亿低市值先锋左右对照，搭配海外隔夜风向条与 9:25 竞价抢跑榜，一眼辨别真主升共振还是小票一日游。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316102b'/%3E%3Cpath d='M16 44L28 20L36 34L48 18' fill='none' stroke='%23a78bfa' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='18' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved =
+          localStorage.getItem('ashare_sector_dragons_theme') ||
+          localStorage.getItem('ashare_hub_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- 吸顶顶栏 -->
+  <header class="site-header">
+    <div class="header-accent" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path d="M5 20L11 10L16 15.5L23 7" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="23" cy="7" r="2.6" fill="#fbbf24" />
+              <circle cx="11" cy="10" r="2.2" fill="#34d399" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>赛道双龙榜 · 中军 × 小盘对照</h1>
+            <span class="brand-sub">海外隔夜映射 × 9:25 竞价抢跑 × 真主升共振验真</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="liveQuoteBtn" class="btn-header btn-live" type="button" title="直连腾讯财经 0.5s 刷新 A 股 + 海外标杆实时行情">
+            <svg class="icon icon-spin-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            <span>刷新A股+海外</span>
+          </button>
+
+          <button id="autoBtn" class="btn-header btn-auto is-active" type="button" title="盘中每 45 秒自动同步最新行情与共振状态">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="autoBtnLabel">自动同步 · 45s</span>
+          </button>
+
+          <button id="backupBtn" class="btn-header" type="button" title="导入或导出个人赛道与自选双龙池配置">
+            <span>备份</span>
+          </button>
+
+          <button id="themeBtn" class="btn-header btn-icon-only" type="button" aria-label="切换深浅模式" title="切换深色 / 浅色模式">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41" />
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="snapshot-bar">
+        <div class="snapshot-left">
+          <span class="status-pill" id="phaseBadge">时段检测中</span>
+          <span id="metaGenerated">快照 --</span>
+          <span class="sep">·</span>
+          <span id="resonanceSummary">真主升共振 -- · 小票独舞 -- · 休整潜伏 --</span>
+        </div>
+        <div class="snapshot-right">
+          <span id="liveQuoteStatus" class="live-quote-pill">待同步行情</span>
+          <span class="sep">·</span>
+          <span class="tip-inline">早盘双屏：右屏开【涨停监控】盯板块真龙</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== 块 1：海外隔夜风向条 ==================== -->
+    <section class="overseas-bar" aria-label="海外隔夜风向条">
+      <div class="bar-head">
+        <div class="bar-title">
+          <span class="bar-icon">🌎</span>
+          <strong>海外隔夜风向条</strong>
+          <span class="bar-sub">任意海外标杆大涨 ≥ +4% 🔥，下方对应 A 股赛道卡片自动火焰发光并置顶</span>
+        </div>
+        <span class="bar-tag" id="overseasHotCount">--</span>
+      </div>
+      <div class="overseas-strip" id="overseasStrip"></div>
+    </section>
+
+    <!-- ==================== 块 2：9:25 竞价抢跑条 ==================== -->
+    <section class="auction-bar" aria-label="9:25 竞价抢跑榜">
+      <div class="bar-head">
+        <div class="bar-title">
+          <span class="bar-icon">⏱️</span>
+          <strong>9:25 竞价抢跑条</strong>
+          <span class="bar-sub">自动扫描右栏低市值先锋：筛选高开 +1.5%～+5.5% 且放量前 5 名（自动过滤一字板与高开 &gt;7%）</span>
+        </div>
+        <div class="auction-head-right">
+          <button type="button" class="filter-chip-btn" id="toggleFilteredBtn" title="查看被自动过滤的一字板或高开超 7% 标的">
+            已过滤 <strong id="filteredPitCount">0</strong> 只坑票
+          </button>
+        </div>
+      </div>
+      <div class="auction-list" id="auctionList"></div>
+      <div class="filtered-pits-drawer" id="filteredPitsDrawer" hidden></div>
+    </section>
+
+    <!-- ==================== 工具栏：排序切换 + 新增赛道 ==================== -->
+    <section class="toolbar-row" aria-label="赛道排序与管理">
+      <div class="toolbar-left">
+        <span class="toolbar-label">卡片排序</span>
+        <div class="seg-group" id="sortModeGroup">
+          <button type="button" class="seg-btn is-active" data-sort="pct">今日板块涨幅（盯热点）</button>
+          <button type="button" class="seg-btn" data-sort="rest">缩量休整天数（找高低切）</button>
+        </div>
+        <div class="seg-group" id="statusFilterGroup">
+          <button type="button" class="seg-btn is-active" data-status="all">全部赛道</button>
+          <button type="button" class="seg-btn" data-status="resonance">🟢 真主升</button>
+          <button type="button" class="seg-btn" data-status="solo">🟡 小票独舞</button>
+          <button type="button" class="seg-btn" data-status="rest">⚪ 休整潜伏</button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <button id="addSectorBtn" class="btn-primary-sm" type="button">+ 新增赛道</button>
+      </div>
+    </section>
+
+    <!-- ==================== 块 3：赛道双龙对照卡片流 ==================== -->
+    <section class="sectors-stack" id="sectorsStack" aria-label="赛道双龙对照列表"></section>
+  </main>
+
+  <!-- 编辑/新增赛道弹窗 -->
+  <div class="modal-backdrop" id="sectorModal" hidden>
+    <div class="modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="sectorModalTitle">
+      <div class="modal-head">
+        <h3 id="sectorModalTitle">编辑赛道双龙池</h3>
+        <button class="modal-close" type="button" data-close-modal="sectorModal" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editSectorId" />
+        <div class="form-row-3">
+          <label class="field">
+            <span>赛道名称 *</span>
+            <input id="fSecName" type="text" placeholder="如：新型电网 / 固态电池" required />
+          </label>
+          <label class="field">
+            <span>细分看点描述</span>
+            <input id="fSecSub" type="text" placeholder="如：特高压 · 变压器出海" />
+          </label>
+          <label class="field">
+            <span>关联海外隔夜标杆</span>
+            <select id="fSecOverseas"></select>
+          </label>
+        </div>
+
+        <div class="editor-columns">
+          <!-- 编辑左栏中军 -->
+          <div class="editor-col">
+            <div class="editor-col-head">
+              <strong>🏛️ 左栏 · 定海神针（中军）</strong>
+              <span class="text-muted">大市值趋势核心</span>
+            </div>
+            <div class="editor-add-row">
+              <input id="addAnchorCode" type="text" placeholder="输入6位代码如 600406" />
+              <button type="button" class="btn-secondary-sm" id="addAnchorBtn">+ 加中军</button>
+            </div>
+            <div class="editor-list" id="editorAnchorList"></div>
+          </div>
+
+          <!-- 编辑右栏小盘先锋 -->
+          <div class="editor-col">
+            <div class="editor-col-head">
+              <strong>⚡ 右栏 · 冲锋先锋（30-100亿低市值）</strong>
+              <span class="text-muted">强制二选一成色徽章</span>
+            </div>
+            <div class="editor-add-row">
+              <input id="addVanguardCode" type="text" placeholder="输入6位代码如 002270" />
+              <select id="addVanguardQuality">
+                <option value="earnings">🏅 业绩支撑</option>
+                <option value="sentiment">🔥 纯情绪博弈</option>
+              </select>
+              <button type="button" class="btn-secondary-sm" id="addVanguardBtn">+ 加先锋</button>
+            </div>
+            <div class="editor-list" id="editorVanguardList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot modal-foot-fixed">
+        <button type="button" class="btn-danger-ghost" id="deleteSectorBtn">删除该赛道</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn-secondary-sm" data-close-modal="sectorModal">取消</button>
+        <button type="button" class="btn-primary-sm" id="saveSectorBtn">保存赛道配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 备份导入导出弹窗 -->
+  <div class="modal-backdrop" id="backupModal" hidden>
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>赛道池配置备份与恢复</h3>
+        <button class="modal-close" type="button" data-close-modal="backupModal" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">导出你自定义维护的全部赛道卡片、中军与低市值先锋列表及成色徽章标记，支持跨设备恢复。</p>
+        <div class="backup-actions">
+          <button id="exportJsonBtn" class="btn-primary-sm" type="button">导出 JSON 备份</button>
+          <label class="btn-secondary-sm file-btn">
+            导入 JSON 恢复
+            <input id="importJsonInput" type="file" accept=".json" hidden />
+          </label>
+          <button id="resetAllBtn" class="btn-danger-ghost" type="button">恢复默认 6 大赛道</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data-fallback.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
