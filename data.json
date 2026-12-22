@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-22 17:24:22",
+    "generated_at": "2026-12-22 22:28:55",
     "mode": "live",
     "note": "腾讯美股隔夜 + A股实时行情/竞价/均线量能双龙对照引擎"
   },
@@ -13,7 +13,7 @@
       "company": "英伟达",
       "sector_id": "sec_ai_hw",
       "price": 141.44,
-      "pct": 0.16
+      "pct": 0.0
     },
     {
       "id": "ov_vrt",
@@ -23,7 +23,7 @@
       "company": "维谛技术",
       "sector_id": "sec_liquid",
       "price": 195.08,
-      "pct": 1.7
+      "pct": 0.0
     },
     {
       "id": "ov_mu",
@@ -33,7 +33,7 @@
       "company": "美光科技",
       "sector_id": "sec_storage",
       "price": 800.0,
-      "pct": -0.79
+      "pct": 0.0
     },
     {
       "id": "ov_etn",
@@ -43,7 +43,7 @@
       "company": "伊顿电气",
       "sector_id": "sec_grid",
       "price": 337.04,
-      "pct": 0.51
+      "pct": 0.0
     },
     {
       "id": "ov_tsla",
@@ -53,7 +53,7 @@
       "company": "特斯拉",
       "sector_id": "sec_robot",
       "price": 391.54,
-      "pct": -0.46
+      "pct": 0.0
     },
     {
       "id": "ov_rklb",
@@ -63,7 +63,7 @@
       "company": "Rocket Lab",
       "sector_id": "sec_aero",
       "price": 61.12,
-      "pct": 1.99
+      "pct": 0.0
     }
   ],
   "sectors": [
